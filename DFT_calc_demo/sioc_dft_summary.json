@@ -1,0 +1,17 @@
+[
+  {
+    "motif": "SiO4",
+    "energy_eV": -16074.25060103588,
+    "max_force_eV_per_A": 161.0198408803863
+  },
+  {
+    "motif": "SiO3C",
+    "energy_eV": -15130.01062214261,
+    "max_force_eV_per_A": 49.81639783266126
+  },
+  {
+    "motif": "SiC4",
+    "energy_eV": -12186.173923673681,
+    "max_force_eV_per_A": 41.63748145612663
+  }
+]
