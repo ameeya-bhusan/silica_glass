@@ -1,23 +1,8 @@
-#!/usr/bin/env python3
-# =============================================================================
-#  DFT CAPABILITY DEMO (with SAVED OUTPUTS)
-#
-#  Computes real PBE-DFT energies + forces (PySCF) on the molecular analogs of
-#  the SiOC mixed tetrahedra, and SAVES the results as a genuine mini reference
-#  dataset in the format an MLIP actually trains on:
-#     - sioc_dft_reference.xyz   extended-XYZ: structure + energy + forces per
-#                                config (the exact format MACE/NequIP read)
-#     - sioc_dft_summary.json    human-readable energies / max-forces
-#     - sioc_dft_forces.png      figure of the DFT forces (what MLIPs learn)
-#
-#  Units are converted to eV and eV/Angstrom -- the ML-potential convention.
-#  Self-contained.  Install:  pip install pyscf geometric ase matplotlib
-# =============================================================================
 import numpy as np, json
-from pyscf import gto, dft
-from ase import Atoms
-from ase.calculators.singlepoint import SinglePointCalculator
-from ase.io import write
+from pyscf import gto, dft # pyright: ignore[reportMissingImports]
+from ase import Atoms # type: ignore
+from ase.calculators.singlepoint import SinglePointCalculator # type: ignore
+from ase.io import write # type: ignore
 
 HA2EV    = 27.211386245988
 BOHR2ANG = 0.529177210903
@@ -66,7 +51,7 @@ def main():
         print(f"  {name:6s}: E = {e*HA2EV:12.2f} eV   max|F| = {fmax:7.2f} eV/A")
 
     if DO_RELAX:
-        from pyscf.geomopt.geometric_solver import optimize
+        from pyscf.geomopt.geometric_solver import optimize # type: ignore
         mol = gto.M(atom=MOTIFS["SiO3C"], basis=BASIS, verbose=0)
         mf = dft.RKS(mol); mf.xc = XC
         mol_eq = optimize(mf, maxsteps=50)

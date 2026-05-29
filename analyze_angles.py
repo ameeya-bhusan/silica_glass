@@ -1,18 +1,6 @@
-#!/usr/bin/env python3
-# =============================================================================
-#  Bond-angle distributions for amorphous SiO2.
-#  Reads the structure you generated (silica_glass.xyz) and plots:
-#     - Si-O-Si : the angle of the bridges that LINK tetrahedra (exp ~144 deg)
-#     - O-Si-O  : the internal angle of each tetrahedron   (ideal 109.5 deg)
-#  A peak near 144 for Si-O-Si and a sharp peak near 109.5 for O-Si-O are
-#  two more independent fingerprints that the structure is real silica glass.
-#
-#  Runs on a CPU in seconds. No GPU, no MACE, no internet needed.
-#  Algorithm validated on crystalline quartz (recovers 143.7 / 108.8 deg).
-# =============================================================================
 import numpy as np
-from ase.io import read
-from ase.neighborlist import neighbor_list
+from ase.io import read # pyright: ignore[reportMissingImports]
+from ase.neighborlist import neighbor_list # pyright: ignore[reportMissingImports]
 
 XYZ_FILE = "silica_glass.xyz"   # path to your downloaded structure
 SI_O_CUTOFF = 2.0               # Angstrom: the gap after the 1st RDF peak.
