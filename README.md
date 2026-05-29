@@ -1,11 +1,7 @@
 # Amorphous-ceramics MLIP prototype
 
-A self-taught end-to-end prototype of the workflow underlying machine-learning
-interatomic potentials (MLIPs) for amorphous ceramics, built in support of a
-PhD application to the Université de Limoges / CNRS (IRCER) project on *ML
-modelling of amorphous ceramics for energy applications* (advisor: Dr. Assil
-Bouzid). This is a methodological demonstration, not finished research; the
-scope is deliberately small so each step can be verified against established
+A end-to-end prototype of the workflow underlying machine-learning
+interatomic potentials (MLIPs) for amorphous ceramics. This is a methodological demonstration, not finished research; the scope is deliberately small so each step can be verified against established
 experimental and chemical benchmarks.
 
 ## TL;DR — Result
@@ -29,36 +25,6 @@ Separately, a small DFT reference dataset for SiOC building blocks (PBE/6-31G*,
 PySCF) was generated in the extended-XYZ training format consumed by modern
 MLIP frameworks, and the foundation model was applied to an amorphous SiOC cell
 to probe its transferability beyond its training distribution.
-
-## What's where
-
-- **`docs/`** — Cover letter and 3-page technical write-up (LaTeX + compiled PDF).
-- **`scripts/`** — Standalone Python scripts that reproduce every result.
-- **`results/`** — Output artifacts: validated structures (`.xyz`), figures
-  (`.png`), the MLIP-format DFT reference set (`sioc_dft_reference.xyz`), and
-  raw RDF data (`silica_rdf.npz`).
-- **`figures/`** — Same figures as `results/`, referenced by the LaTeX build.
-
-## Reproducing the results
-
-All scripts assume Python ≥ 3.10. Installation:
-
-```bash
-pip install ase numpy matplotlib pyscf geometric mace-torch
-```
-
-| Step | Script | Where to run | Notes |
-|------|--------|--------------|-------|
-| Amorphous SiO₂ melt-quench | `scripts/silica_glass_meltquench.py` | Kaggle GPU + Internet | Downloads MACE-MP weights once; ~30 min on a T4. |
-| Bond-angle analysis | `scripts/analyze_angles.py` | Local, CPU | Reads the `.xyz` produced above; ~seconds. |
-| DFT reference data (SiOC motifs) | `scripts/dft_demo.py` | Local, CPU | PBE/6-31G* in PySCF; ~minute. |
-| SiOC melt-quench + PDC analysis | `scripts/sioc_mace.py` | Kaggle GPU + Internet | Reports mixed-tetrahedra census and free-carbon fraction. |
-| Animated movie (optional) | `scripts/silica_movie.py` | Kaggle GPU + Internet | Renders melt → quench → glass as a GIF. |
-
-The `silica_glass_meltquench.py` and `silica_movie.py` scripts both accept
-`ENGINE="lj"` for a local Lennard-Jones dry-run that verifies the pipeline
-runs (the resulting structure is unphysical by design — that switch is for
-code testing, not science).
 
 ## SiOC probe — selected results
 
@@ -90,17 +56,6 @@ What it does *not* do:
 
 The full discussion of limitations and the path to production scale is in
 `docs/prototype_writeup.pdf`.
-
-## Connection to the IRCER group's methodology
-
-Pure amorphous SiO₂ is the reference glass used by the IRCER group in its
-computation of nonlinear-optical susceptibilities for tellurite glasses
-(Raghvender et al., arXiv:2510.15343). The structural-analysis pipeline used
-here (partial PDFs, coordination by first-minimum integration, local-
-environment classification) mirrors the analysis in that work, though
-deliberately using simpler fixed-cutoff bond definitions rather than the
-maximally localized Wannier function formalism the group employs for
-lone-pair-bearing cations.
 
 ## License
 
